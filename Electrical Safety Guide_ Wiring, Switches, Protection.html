@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Electrical Safety Guide: Wiring, Switches, Protection</title>
+<meta name="claude:search" content="An interactive electrical safety guide for home wiring. It has a cable size and MCB calculator, a wire colour code chart, a switch wiring diagram that shows the safe and unsafe way, an animated RCCB leakage demo, a safety checklist and a short quiz. Similar to a house wiring handbook or electrician reference.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eceae4;--panel:#f8f7f3;--ink:#1d2330;--mute:#5b6270;--line:#cfccc2;--copper:#a8531a;--ok:#1f7a3d;--bad:#c0262d;--live:#c0262d;--neu:#222;--earth:#1f7a3d;--btn:#1d2330;--btnink:#f8f7f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a22;--panel:#1f2430;--ink:#eceae4;--mute:#9aa1b0;--line:#363c4b;--copper:#e08a4c;--ok:#4cc27a;--bad:#ff6b70;--live:#ff6b70;--neu:#cfd3dc;--earth:#4cc27a;--btn:#eceae4;--btnink:#161a22}}
+:root[data-theme="dark"]{--bg:#161a22;--panel:#1f2430;--ink:#eceae4;--mute:#9aa1b0;--line:#363c4b;--copper:#e08a4c;--ok:#4cc27a;--bad:#ff6b70;--live:#ff6b70;--neu:#cfd3dc;--earth:#4cc27a;--btn:#eceae4;--btnink:#161a22}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Barlow,system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:920px;margin:0 auto}
+h1{font:700 clamp(34px,7vw,56px)/1 "Barlow Condensed",Impact,sans-serif;margin:0 0 8px;letter-spacing:.5px}
+header p{margin:0;color:var(--mute);max-width:60ch}
+nav{display:flex;gap:6px;flex-wrap:wrap;max-width:920px;margin:16px auto 0;padding:0 20px}
+nav button{font:600 15px Barlow,sans-serif;padding:9px 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+main{max-width:920px;margin:16px auto 40px;padding:0 20px}
+section{display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+section.on{display:block}
+h2{font:700 28px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.mute{color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-weight:600;font-size:14px}
+input,select{width:100%;margin-top:4px;padding:9px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.go{font:600 16px Barlow,sans-serif;padding:10px 18px;border:0;border-radius:6px;background:var(--btn);color:var(--btnink);cursor:pointer}
+.out{margin-top:16px;border-left:5px solid var(--copper);padding:6px 14px;background:var(--bg);border-radius:0 6px 6px 0}
+.out b{font-size:20px}
+.warn{color:var(--bad);font-weight:600}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px;border:1px solid var(--line)}
+.chk{list-style:none;padding:0;margin:12px 0}
+.chk li{padding:8px 0;border-bottom:1px solid var(--line)}
+.chk label{display:flex;gap:10px;font-weight:400;font-size:16px;align-items:flex-start}
+.chk input{width:auto;margin-top:5px}
+.q{margin:16px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q button{display:block;width:100%;text-align:left;margin-top:6px;padding:9px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.q button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
+svg{width:100%;max-width:640px;height:auto;display:block;margin:10px 0}
+svg text{fill:var(--ink);font:600 14px Barlow,sans-serif}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:600;font-size:14px;color:#fff}
+.flow{stroke-dasharray:3 14;stroke-linecap:round;stroke-width:7}
+@keyframes fl{to{stroke-dashoffset:-17}}@keyframes bz{50%{opacity:.45;transform:scale(1.18)}}@keyframes fy{50%{transform:translateY(-8px)}}@keyframes pl{50%{opacity:.3}}
+@media (prefers-reduced-motion:no-preference){.glow{transition:fill .25s}.flow{animation:fl 1s linear infinite}.flow.rev{animation-direction:reverse}.flow.off{animation:none;opacity:.2}.bolt{animation:bz 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.float{animation:fy 3.5s ease-in-out infinite}.pulse{animation:pl 1s ease-in-out infinite}}
+.flow.off{opacity:.2}
+</style>
+</head>
+<body>
+<header>
+<h1>Electrical Safety Guide</h1>
+<p>Size the cable, wire the switch on the live line, earth everything, and protect every circuit. For learning: always have fixed wiring done or checked by a licensed electrician.</p>
+</header>
+<div style="max-width:920px;margin:0 auto;padding:0 20px"><svg viewBox="0 0 640 120" role="img" aria-label="Animated coloured wires carrying current to a lamp"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1b1f5e"/><stop offset=".55" stop-color="#6a1b9a"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><rect width="640" height="120" rx="12" fill="url(#g1)"/><text x="24" y="58" style="fill:#fff;font-size:30px;font-family:'Barlow Condensed',sans-serif;font-weight:700">Wire it right.</text><text x="24" y="86" style="fill:#fff;font-size:15px">Live · Neutral · Earth</text><g fill="none"><path class="flow" d="M200 30H400" stroke="#ff4d4f"/><path class="flow rev" d="M200 50H400" stroke="#4dabf7"/><path class="flow" d="M200 70H400" stroke="#ffd43b"/><path class="flow rev" d="M200 90H400" stroke="#51cf66"/></g><polygon class="bolt" points="455,18 432,64 452,64 443,102 480,52 459,52 470,18" fill="#ffd43b"/><g class="float"><circle cx="570" cy="52" r="26" fill="#ffd43b"/><rect x="558" y="76" width="24" height="14" rx="3" fill="#dee2e6"/></g></svg></div>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="calc" aria-selected="true">Cable and MCB</button>
+<button role="tab" data-t="color" aria-selected="false">Wire colours</button>
+<button role="tab" data-t="switch" aria-selected="false">Switch wiring</button>
+<button role="tab" data-t="rccb" aria-selected="false">RCCB</button>
+<button role="tab" data-t="check" aria-selected="false">Safety checklist</button>
+<button role="tab" data-t="quiz" aria-selected="false">Quiz</button>
+</nav>
+<main>
+
+<section id="calc" class="on">
+<h2>Cable size and MCB calculator</h2>
+<p class="mute">Single-phase copper cable. Checks current capacity (with 25% margin) and keeps voltage drop under 3%.</p>
+<div class="row">
+<label>Total load (watts)<input id="w" type="number" value="2000" min="1"></label>
+<label>Cable run length (metres)<input id="l" type="number" value="25" min="1"></label>
+<label>Supply voltage<select id="v"><option value="230" selected>230 V</option><option value="120">120 V</option></select></label>
+<label>Power factor<input id="pf" type="number" value="0.9" min="0.5" max="1" step="0.05"></label>
+</div>
+<button class="go" id="run">Calculate</button>
+<div class="out" id="res" aria-live="polite">Enter your load and press Calculate.</div>
+<div id="bars" aria-label="Current comparison bars"></div>
+</section>
+
+<section id="color">
+<h2>Wire colour code</h2>
+<p class="mute">India and most IEC countries. Old installations may use red for live and black for neutral, so test before you trust a colour.</p>
+<div class="wrap"><table>
+<tr><th>Wire</th><th>Colour</th><th>Rule</th></tr>
+<tr><td>Live / Phase (single-phase)</td><td><span class="sw" style="background:#c0262d"></span>Red (or brown)</td><td>Goes through the switch and fuse or MCB</td></tr>
+<tr><td>Phase 2 and 3</td><td><span class="sw" style="background:#e8c21a"></span>Yellow, <span class="sw" style="background:#2a5db0"></span>Blue</td><td>Three-phase systems only</td></tr>
+<tr><td>Neutral</td><td><span class="sw" style="background:#222"></span>Black (or light blue)</td><td>Never switched alone, never fused alone</td></tr>
+<tr><td>Earth</td><td><span class="sw" style="background:linear-gradient(90deg,#1f7a3d 50%,#e8c21a 50%)"></span>Green or green-yellow</td><td>Connects metal bodies to the ground. Never carries load</td></tr>
+</table></div>
+<h2 style="margin-top:20px">Plug pin connections (3-pin)</h2>
+<p>Live to the right-hand pin (fuse side), neutral to the left-hand pin, earth to the long top pin, when the plug is viewed from the back with the pins facing down. Check the plug's own marking: L, N, E.</p>
+</section>
+
+<section id="switch">
+<h2>Switch wiring: live goes through the switch</h2>
+<p class="mute">Press the buttons to compare the safe and the unsafe connection. With the switch on the neutral wire, the lamp holder stays live even when the lamp is OFF.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="go" id="bSafe">Correct: switch on live</button>
+<button class="go" id="bBad">Wrong: switch on neutral</button>
+<button class="go" id="bTog">Switch: ON</button>
+</div>
+<svg viewBox="0 0 640 230" role="img" aria-label="Lamp circuit diagram">
+<text x="10" y="40">Live</text><text x="10" y="190">Neutral</text>
+<line x1="70" y1="35" x2="560" y2="35" stroke="var(--live)" stroke-width="5"/>
+<line x1="70" y1="185" x2="560" y2="185" stroke="var(--neu)" stroke-width="5"/>
+<line id="fl1" class="flow" x1="70" y1="35" x2="560" y2="35" stroke="#ffd43b"/><line id="fl2" class="flow rev" x1="70" y1="185" x2="560" y2="185" stroke="#4dabf7"/>
+<g id="swA"><circle cx="190" cy="35" r="6" fill="var(--ink)"/><line id="armA" x1="190" y1="35" x2="260" y2="35" stroke="var(--ink)" stroke-width="5"/><circle cx="270" cy="35" r="6" fill="var(--ink)"/></g>
+<g id="swB" style="display:none"><circle cx="190" cy="185" r="6" fill="var(--ink)"/><line id="armB" x1="190" y1="185" x2="260" y2="185" stroke="var(--ink)" stroke-width="5"/><circle cx="270" cy="185" r="6" fill="var(--ink)"/></g>
+<line x1="500" y1="35" x2="500" y2="75" stroke="var(--live)" stroke-width="5" id="dropLive"/>
+<line x1="500" y1="145" x2="500" y2="185" stroke="var(--neu)" stroke-width="5"/>
+<circle id="lamp" class="glow" cx="500" cy="110" r="34" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<text x="478" y="116">Lamp</text>
+<text x="300" y="25" id="swlbl">Switch (on live)</text>
+</svg>
+<p id="swmsg" class="out"></p>
+<p><b>Also remember:</b> connect the earth wire to the metal body of every appliance and socket. A bathroom or outdoor circuit needs a 30 mA RCD (ELCB).</p>
+</section>
+
+<section id="rccb">
+<h2>RCCB (residual current circuit breaker)</h2>
+<p class="mute">The RCCB compares the live current going out with the neutral current coming back. If about 30 mA goes missing, for example through a person, it cuts the supply.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" id="bLeak">Create earth leakage</button><button class="go" id="bRst">Reset</button></div>
+<svg viewBox="0 0 640 262" role="img" aria-label="RCCB earth leakage animation"><text x="10" y="45">Live</text><text x="10" y="195">Neutral</text><path id="rL" class="flow" d="M60 50H490V90" stroke="#e5383b" fill="none"/><path id="rN" class="flow rev" d="M60 200H490V160" stroke="#2a9df4" fill="none"/><rect id="rBox" x="150" y="20" width="100" height="210" rx="10" fill="#1f8a4c"/><text x="200" y="115" text-anchor="middle" style="fill:#fff;font-size:20px">RCCB</text><text x="200" y="140" text-anchor="middle" style="fill:#fff;font-size:14px">30 mA</text><text id="rSt" x="200" y="170" text-anchor="middle" style="fill:#fff;font-size:18px">ON</text><rect id="rApp" x="430" y="90" width="120" height="70" rx="8" fill="#ffb703"/><text x="490" y="131" text-anchor="middle" style="fill:#1d2330">Appliance</text><path id="rK" class="flow off" d="M550 125H600V235" stroke="#ff9f1c" fill="none"/><text x="600" y="256" text-anchor="middle">Earth</text></svg>
+<p class="out" id="rMsg"></p>
+<div class="wrap"><table>
+<tr><th>Choice</th><th>Value</th><th>Use</th></tr>
+<tr><td>Sensitivity</td><td>30 mA</td><td>Homes: protects people from shock</td></tr>
+<tr><td>Sensitivity</td><td>10 mA</td><td>Bathrooms, hospitals, very wet areas</td></tr>
+<tr><td>Sensitivity</td><td>100 / 300 mA</td><td>Fire protection or the main supply. Not enough to protect people</td></tr>
+<tr><td>Rated current</td><td>25 A, 40 A, 63 A, 80 A</td><td>Choose at or above the MCB rating of the circuit it protects</td></tr>
+<tr><td>Poles</td><td>2-pole or 4-pole</td><td>2-pole for single-phase, 4-pole for three-phase</td></tr>
+<tr><td>Trip time</td><td>Under 0.3 s</td><td>Press the T (test) button every month</td></tr>
+</table></div>
+<p><b>Important:</b> an RCCB does not protect against overload or short circuit. Always fit an MCB in series with it. An RCBO combines both in one unit.</p>
+</section>
+<section id="check">
+<h2>Safety checklist</h2>
+<p class="mute">Tick each item once you have checked it.</p>
+<ul class="chk" id="cl"></ul>
+<p class="out" id="score"></p>
+</section>
+
+<section id="quiz">
+<h2>Quick quiz</h2>
+<div id="qs"></div>
+<p class="out" id="qscore">Score: 0 / 0</p>
+</section>
+</main>
+
+<script>
+// ---- tabs
+const tabs=document.querySelectorAll('#tabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+}));
+
+// ---- calculator (same logic as app.py)
+const CABLES=[[1.0,10],[1.5,14],[2.5,20],[4,27],[6,34],[10,46],[16,61],[25,80]];
+const MCBS=[6,10,16,20,25,32,40,50,63];
+const RHO=0.0175; // ohm mm2 / m, copper
+const RCCBS=[25,40,63,80,100];
+function calc(w,len,v,pf){
+  const i=w/(v*pf), need=i*1.25;
+  for(const [a,cap] of CABLES){
+    const drop=2*i*RHO*len/a, pct=drop/v*100;
+    if(cap>=need && pct<=3){
+      const mcb=MCBS.find(m=>m>=i*1.0 && m<=cap)||null;
+      return {i,a,cap,drop,pct,mcb};
+    }
+  }
+  return {i,a:null};
+}
+document.getElementById('run').addEventListener('click',()=>{
+  const w=+wEl('w'),l=+wEl('l'),v=+wEl('v'),pf=+wEl('pf'),r=document.getElementById('res');
+  if(!(w>0&&l>0&&pf>0)){r.textContent='Enter positive numbers for load, length and power factor.';return}
+  const c=calc(w,l,v,pf);
+  if(!c.a){r.innerHTML='<span class="warn">Current '+c.i.toFixed(1)+' A is too high for a single copper cable here.</span> Split the load into more circuits or ask an electrician about a three-phase supply.';return}
+  const rc=RCCBS.find(x=>x>=(c.mcb||c.i))||100;gauge(c,rc);
+  r.innerHTML='Current: <b>'+c.i.toFixed(1)+' A</b><br>Cable: <b>'+c.a+' mm² copper</b> (carries about '+c.cap+' A)<br>MCB: <b>'+(c.mcb?c.mcb+' A':'check manually')+'</b><br>Voltage drop: '+c.drop.toFixed(1)+' V ('+c.pct.toFixed(1)+'%), limit is 3%.<br>RCCB: <b>'+rc+' A, 30 mA</b> (2-pole). Fit it in series with the MCB. Use a 4-pole RCCB for three-phase.';
+});
+function wEl(id){return document.getElementById(id).value}
+function gauge(c,rc){
+  const d=[['Load current',c.i,'#2ecc71'],['Cable capacity',c.cap,'#2a9df4'],['MCB',c.mcb||0,'#ff9f1c'],['RCCB',rc,'#9b5de5']];
+  const m=Math.max(...d.map(x=>x[1]))*1.05,b=document.getElementById('bars');
+  b.innerHTML=d.map(x=>'<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>'+x[0]+'</span><span>'+(+x[1].toFixed(1))+' A</span></div><div style="height:16px;background:var(--bg);border-radius:8px;overflow:hidden"><div class="bar" style="height:100%;width:0;background:'+x[2]+';border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)" data-w="'+(x[1]/m*100)+'"></div></div></div>').join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelectorAll('.bar').forEach(e=>e.style.width=e.dataset.w+'%')));
+}
+
+// ---- switch diagram
+let safe=true,on=true;
+function drawSw(){
+  document.getElementById('swA').style.display=safe?'':'none';
+  document.getElementById('swB').style.display=safe?'none':'';
+  const arm=document.getElementById(safe?'armA':'armB'),y=safe?35:185;
+  arm.setAttribute('y2',on?y:y-30);
+  document.getElementById('bTog').textContent='Switch: '+(on?'ON':'OFF');
+  document.getElementById('swlbl').setAttribute('y',safe?25:175);
+  document.getElementById('swlbl').textContent='Switch (on '+(safe?'live':'neutral')+')';
+  document.getElementById('lamp').setAttribute('fill',on?'#f2c200':'none');
+  const lp=document.getElementById('lamp'),hz=!safe&&!on;
+  lp.setAttribute('stroke',hz?'#e5383b':'var(--ink)');lp.classList.toggle('pulse',hz);
+  document.getElementById('fl1').classList.toggle('off',!on);document.getElementById('fl2').classList.toggle('off',!on);
+  const m=document.getElementById('swmsg');
+  if(safe){m.innerHTML=on?'Lamp is ON. Current flows normally.':'<span class="tag" style="background:var(--ok)">SAFE</span> Switch OFF breaks the live wire. The lamp holder has no voltage on it.'}
+  else{m.innerHTML=on?'Lamp is ON. It looks normal, but the wiring is wrong.':'<span class="tag" style="background:var(--bad)">DANGER</span> Lamp is off, yet the live wire still reaches the lamp holder. Touching it while changing a bulb can cause a shock.'}
+}
+bSafe.onclick=()=>{safe=true;drawSw()};bBad.onclick=()=>{safe=false;drawSw()};bTog.onclick=()=>{on=!on;drawSw()};
+drawSw();
+
+// ---- RCCB demo
+let leak=false,trip=false,tmr;
+function drawR(){
+  const g=id=>document.getElementById(id);
+  g('rL').classList.toggle('off',trip);g('rN').classList.toggle('off',trip);
+  g('rK').classList.toggle('off',!leak||trip);
+  g('rBox').setAttribute('fill',trip?'#c0262d':'#1f8a4c');
+  g('rApp').setAttribute('opacity',trip?'.35':'1');
+  g('rSt').textContent=trip?'OFF':'ON';
+  g('rMsg').innerHTML=trip?'<span class="tag" style="background:var(--bad)">TRIPPED</span> The missing current reached 30 mA, so the RCCB cut both live and neutral in under 0.3 s. Fix the fault, then press Reset.':leak?'Leakage: some current is flowing to earth, for example through a person. The current going out and coming back no longer match, so the RCCB is about to trip.':'Healthy: live current out equals neutral current back. The RCCB stays ON.';
+}
+bLeak.onclick=()=>{leak=true;trip=false;clearTimeout(tmr);drawR();tmr=setTimeout(()=>{trip=true;drawR()},1400)};
+bRst.onclick=()=>{leak=false;trip=false;clearTimeout(tmr);drawR()};
+drawR();
+
+// ---- checklist
+const ITEMS=['Main switch is off before any work, and tested with a voltage tester','All sockets and metal appliance bodies have a working earth connection','Every circuit has an MCB of the correct rating. Never replace a fuse with wire','A 30 mA RCD (ELCB) protects bathroom, kitchen and outdoor circuits','Switches are fitted on the live wire only','Cable size matches the load. Cables are not warm when in use','Joints are inside junction boxes. No loose or exposed copper','Wiring is away from water, and wet hands never touch switches','Damaged or brittle insulation is replaced, not taped over','Heavy loads (AC, geyser, oven) have their own circuit','Plugs are fully inserted. Multi-plug boards are not overloaded','A CO2 or dry-powder extinguisher is nearby. Never use water on an electrical fire'];
+const cl=document.getElementById('cl');
+ITEMS.forEach((t,i)=>{const li=document.createElement('li');li.innerHTML='<label><input type="checkbox" data-i="'+i+'"> <span></span></label>';li.querySelector('span').textContent=t;cl.appendChild(li)});
+cl.addEventListener('change',()=>{const n=cl.querySelectorAll('input:checked').length;document.getElementById('score').textContent=n+' of '+ITEMS.length+' checks done'+(n===ITEMS.length?'. Good: every item is covered.':'.')});
+document.getElementById('score').textContent='0 of '+ITEMS.length+' checks done.';
+
+// ---- quiz
+const QS=[
+['Which wire should the switch interrupt?',['Neutral','Live','Earth'],1],
+['What is the job of the earth wire?',['Carry the normal load current','Give fault current a safe path so the MCB trips','Make the lamp brighter'],1],
+['A 30 mA RCD protects mainly against...',['Electric shock','Voltage drop','Low power factor'],0],
+['Your cable is getting warm under load. The likely cause is...',['Cable too thin for the current','Cable is too long to be useful','Neutral is too thick'],0],
+['Someone is stuck to a live wire. First action?',['Pull them away by hand','Switch off the supply, then use dry insulating material','Pour water on the wire'],1]];
+let right=0,done=0;const qs=document.getElementById('qs');
+QS.forEach(([q,opts,ans])=>{
+  const d=document.createElement('div');d.className='q';const p=document.createElement('b');p.textContent=q;d.appendChild(p);
+  opts.forEach((o,k)=>{const b=document.createElement('button');b.textContent=o;
+    b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;done++;
+      if(k===ans){b.classList.add('right');right++}else{b.classList.add('wrong');d.querySelectorAll('button')[ans].classList.add('right')}
+      document.getElementById('qscore').textContent='Score: '+right+' / '+done+(done===QS.length?' (finished)':'')};
+    d.appendChild(b)});
+  qs.appendChild(d)});
+</script>
+</body>
+</html>
